@@ -147,7 +147,7 @@ async function loadCricketScores() {
     if (!response.ok) throw new Error("API error");
 
     const data = await response.json();
-    const matches = Array.isArray(data) ? data : data.data;
+    const matches = data.matches;
 
     if (!matches || !matches.length) {
       box.innerHTML = "No matches available right now.";
